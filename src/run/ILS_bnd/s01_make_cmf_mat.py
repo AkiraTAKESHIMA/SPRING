@@ -36,19 +36,18 @@ def make_cmf_mat(cnf, update_data):
 
     if is_ok:
         print('CMF and MATSIRO grid data already exist.')
-        if update_data:
-            for landType in cnf[k.lt]:
-                util.make_slink(os.path.join(CMF_pre['dir'], CMF_pre[f'fin_rstidx_{landType}']),
-                                os.path.join(dir_out_cmf, f'{landType}/rstidx.bin'))
-                util.make_slink(os.path.join(CMF_pre['dir'], CMF_pre[f'fin_grdidx_{landType}']),
-                                os.path.join(dir_out_cmf, f'{landType}/grdidx.bin'))
-                MAT = cnf[k.m][f'MATSIRO_{landType}']
-                util.make_slink(os.path.join(MAT['dir'], MAT['fin_rstidx']),
-                                os.path.join(dir_out_mat, f'{landType}/rstidx.bin'))
-                util.make_slink(os.path.join(MAT['dir'], MAT['fin_grdidx']),
-                                os.path.join(dir_out_mat, f'{landType}/grdidx.bin'))
-                util.make_slink(os.path.join(MAT['dir'], MAT['fin_grdbndidx']),
-                                os.path.join(dir_out_mat, f'{landType}/grdbndidx.bin'))
+        for landType in cnf[k.lt]:
+            util.make_slink(os.path.join(CMF_pre['dir'], CMF_pre[f'fin_rstidx_{landType}']),
+                            os.path.join(dir_out_cmf, f'{landType}/rstidx.bin'))
+            util.make_slink(os.path.join(CMF_pre['dir'], CMF_pre[f'fin_grdidx_{landType}']),
+                            os.path.join(dir_out_cmf, f'{landType}/grdidx.bin'))
+            MAT = cnf[k.m][f'MATSIRO_{landType}']
+            util.make_slink(os.path.join(MAT['dir'], MAT['fin_rstidx']),
+                            os.path.join(dir_out_mat, f'{landType}/rstidx.bin'))
+            util.make_slink(os.path.join(MAT['dir'], MAT['fin_grdidx']),
+                            os.path.join(dir_out_mat, f'{landType}/grdidx.bin'))
+            util.make_slink(os.path.join(MAT['dir'], MAT['fin_grdbndidx']),
+                            os.path.join(dir_out_mat, f'{landType}/grdbndidx.bin'))
         return
 
     for landType in cnf[k.lt]:
@@ -105,11 +104,10 @@ def make_cmf_mat(cnf, update_data):
     del(cnf[k.m]['CMF_pre'])
 
     # Make links for output data
-    if update_data:
-        util.make_slink(f'{env.dir_tmp}/CMF',
-                        f'{env.dir_out}/mesh/CMF')
-        util.make_slink(f'{env.dir_tmp}/MATSIRO',
-                        f'{env.dir_out}/mesh/MATSIRO')
+    util.make_slink(f'{env.dir_tmp}/CMF',
+                    f'{env.dir_out}/mesh/CMF')
+    util.make_slink(f'{env.dir_tmp}/MATSIRO',
+                    f'{env.dir_out}/mesh/MATSIRO')
 
 
 def run(update_data):
