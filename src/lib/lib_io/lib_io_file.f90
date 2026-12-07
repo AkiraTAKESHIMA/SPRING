@@ -201,17 +201,26 @@ function join(a, b) result(c)
   character(*), intent(in) :: a, b
   character(:), allocatable :: c
 
-  integer :: la
+  integer :: la, lb
 
   allocate(character(1) :: c)
 
   la = len_trim(a)
-  if( la == 0 )then
-    c = trim(b)
-  elseif( a(la:la) == '/' )then
-    c = trim(a)//trim(b)
+  lb = len_trim(b)
+  if( lb == 0 )then
+    if( la == 0 )then
+      c = ''
+    else
+      c = trim(a)
+    endif
   else
-    c = trim(a)//'/'//trim(b)
+    if( la == 0 .or. b(1:1) == '/' )then
+      c = trim(b)
+    elseif( a(la:la) == '/' )then
+      c = trim(a)//trim(b)
+    else
+      c = trim(a)//'/'//trim(b)
+    endif
   endif
 end function join
 !---------------------------------------------------------------
@@ -1155,12 +1164,11 @@ end function fileinfo
 !===============================================================
 !
 !===============================================================
-integer(4) function set_opt_assert_permission(allow_empty) result(info)
+subroutine set_opt_assert_permission(allow_empty)
   implicit none
   character(CLEN_PROC), parameter :: PRCNAM = 'set_opt_assert_permission'
   logical, intent(in), optional :: allow_empty
 
-  info = 0
   call logbgn(PRCNAM, MODNAM, '-p -x2')
   !-------------------------------------------------------------
   !
@@ -1170,16 +1178,15 @@ integer(4) function set_opt_assert_permission(allow_empty) result(info)
   endif
   !-------------------------------------------------------------
   call logret(PRCNAM, MODNAM)
-end function set_opt_assert_permission
+end subroutine set_opt_assert_permission
 !===============================================================
 !
 !===============================================================
-integer(4) function init_opt_assert_permission(key) result(info)
+subroutine init_opt_assert_permission(key)
   implicit none
   character(CLEN_PROC), parameter :: PRCNAM = 'init_opt_assert_permission'
   character(*), intent(in) :: key
 
-  info = 0
   call logbgn(PRCNAM, MODNAM, '-p -x2')
   !-------------------------------------------------------------
   !
@@ -1188,13 +1195,11 @@ integer(4) function init_opt_assert_permission(key) result(info)
   case( 'allow_empty' )
     opt_assert_permission__allow_empty = OPT_DEFAULT_ASSERT_PERMISSION__ALLOW_EMPTY
   case default
-    info = 1
-    call errret(ERROR_CODE__VALUE, 'key == '//str(key))
-    return
+    call errend(ERROR_CODE__VALUE, 'key == '//str(key))
   endselect
   !-------------------------------------------------------------
   call logret(PRCNAM, MODNAM)
-end function init_opt_assert_permission
+end subroutine init_opt_assert_permission
 !===============================================================
 !
 !===============================================================
