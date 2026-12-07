@@ -652,7 +652,7 @@ subroutine read_value__char(&
       stop
     endif
     val = val(2:cl-1)
-    val = joined(dir_, val)
+    val = joinpath(dir_, val)
   !-------------------------------------------------------------
   ! Case: Keyword
   elseif( is_keyword_ )then
@@ -1046,7 +1046,7 @@ subroutine read_value__fbin(val, dir, getlen)
       ': Path was not given.')
     stop
   endif
-  val%path = joined(dir_, val%path)
+  val%path = joinpath(dir_, val%path)
 
   call read_value__char(val%dtype, pos=2, key='dtype', found=found, is_keyword=.true.)
   call read_value__int4(val%rec, pos=3, key='rec', found=found)

@@ -51,7 +51,7 @@ integer(4) function open_report_file(path) result(info)
   path_report = path
   un_report = unit_number()
 
-  if( mkdir(dirname(path_report), output=.true., hut='+ ') /= 0 )then
+  if( func_mkdir(dirname(path_report), echo=.true., hut='+ ') /= 0 )then
     info = 1; call errret(); return
   endif
 
@@ -177,7 +177,7 @@ integer(4) function handle_old_file__file(f) result(info)
           ACTION_UNDEF )
       if( access(f%path,' ') == 0 )then
         call logmsg('Remove '//str(f%id)//': "'//str(f%path)//'"')
-        if( remove(f%path, output=.false.) /= 0 )then
+        if( func_remove(f%path, echo=.false.) /= 0 )then
           info = 1; call errret(); return
         endif
       endif
@@ -193,7 +193,7 @@ integer(4) function handle_old_file__file(f) result(info)
   case( OPT_OLD_FILES_OVERWRITE )
     if( access(f%path,' ') == 0 )then
       call logmsg('To be updated '//str(f%id)//': "'//str(f%path)//'"')
-      if( check_permission(f%path, action_readwrite) /= 0 )then
+      if( func_assert_permission(f%path, action_readwrite) /= 0 )then
         info = 1
         call errret(ERROR_CODE__CONDITION, &
           'Option "'//str(OPT_OLD_FILES_OVERWRITE)//&
@@ -244,7 +244,7 @@ integer(4) function handle_old_file__path(path, id) result(info)
   case( OPT_OLD_FILES_REMOVE )
     if( access(path,' ') == 0 )then
       call logmsg('Remove '//str(id)//': "'//str(path)//'"')
-      if( remove(path, output=.false.) /= 0 )then
+      if( func_remove(path, echo=.false.) /= 0 )then
         info = 1; call errret(); return
       endif
     endif
@@ -253,7 +253,7 @@ integer(4) function handle_old_file__path(path, id) result(info)
   case( OPT_OLD_FILES_OVERWRITE )
     if( access(path,' ') == 0 )then
       call logmsg('To be updated '//str(id)//': "'//str(path)//'"')
-      if( check_permission(path, ACTION_READWRITE) /= 0 )then
+      if( func_assert_permission(path, ACTION_READWRITE) /= 0 )then
         info = 1
         call errret(ERROR_CODE__CONDITION, &
           'Option "'//str(OPT_OLD_FILES_OVERWRITE)//&

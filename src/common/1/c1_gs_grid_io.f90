@@ -128,52 +128,52 @@ integer(4) function write_grid_data(uc) result(info)
     call logmsg('No valid data exists. Empty files are generated.')
 
     if( fg_out%idx%path /= '' )then
-      if( make_empty_file(fg_out%idx%path) /= 0 )then
+      if( func_make_empty_file(fg_out%idx%path) /= 0 )then
         info = 1; call errret(); return
       endif
     endif
     if( fg_out%msk%path /= '' )then
-      if( make_empty_file(fg_out%msk%path) /= 0 )then
+      if( func_make_empty_file(fg_out%msk%path) /= 0 )then
         info = 1; call errret(); return
       endif
     endif
     if( fg_out%uwa%path /= '' )then
-      if( make_empty_file(fg_out%uwa%path) /= 0 )then
+      if( func_make_empty_file(fg_out%uwa%path) /= 0 )then
         info = 1; call errret(); return
       endif
     endif
     if( fg_out%ara%path /= '' )then
-      if( make_empty_file(fg_out%ara%path) /= 0 )then
+      if( func_make_empty_file(fg_out%ara%path) /= 0 )then
         info = 1; call errret(); return
       endif
     endif
     if( fg_out%wgt%path /= '' )then
-      if( make_empty_file(fg_out%wgt%path) /= 0 )then
+      if( func_make_empty_file(fg_out%wgt%path) /= 0 )then
         info = 1; call errret(); return
       endif
     endif
     if( fg_out%x%path   /= '' )then
-      if( make_empty_file(fg_out%x%path) /= 0 )then
+      if( func_make_empty_file(fg_out%x%path) /= 0 )then
         info = 1; call errret(); return
       endif
     endif
     if( fg_out%y%path   /= '' )then
-      if( make_empty_file(fg_out%y%path) /= 0 )then
+      if( func_make_empty_file(fg_out%y%path) /= 0 )then
         info = 1; call errret(); return
       endif
     endif
     if( fg_out%z%path   /= '' )then
-      if( make_empty_file(fg_out%z%path) /= 0 )then
+      if( func_make_empty_file(fg_out%z%path) /= 0 )then
         info = 1; call errret(); return
       endif
     endif
     if( fg_out%lon%path /= '' )then
-      if( make_empty_file(fg_out%lon%path) /= 0 )then
+      if( func_make_empty_file(fg_out%lon%path) /= 0 )then
         info = 1; call errret(); return
       endif
     endif
     if( fg_out%lat%path /= '' )then
-      if( make_empty_file(fg_out%lat%path) /= 0 )then
+      if( func_make_empty_file(fg_out%lat%path) /= 0 )then
         info = 1; call errret(); return
       endif
     endif

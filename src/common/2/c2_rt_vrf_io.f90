@@ -140,7 +140,7 @@ integer(4) function write_rt_vrf_grid(rtv, uc) result(info)
     if( output_vrf_grdidx )then
       f => rtv%f%out_grdidx
       call logmsg('Making an empty file for '//str(varname_grdidx,cl_varname))
-      if( make_empty_file(f%path) /= 0 )then
+      if( func_make_empty_file(f%path) /= 0 )then
         info = 1; call errret(); return
       endif
     endif
@@ -148,7 +148,7 @@ integer(4) function write_rt_vrf_grid(rtv, uc) result(info)
     if( output_vrf_grdara_true )then
       f => rtv%f%out_grdara_true
       call logmsg('Making an empty file for '//str(varname_grdara_true,cl_varname))
-      if( make_empty_file(f%path) /= 0 )then
+      if( func_make_empty_file(f%path) /= 0 )then
         info = 1; call errret(); return
       endif
     endif
@@ -156,7 +156,7 @@ integer(4) function write_rt_vrf_grid(rtv, uc) result(info)
     if( output_vrf_grdara_rt )then
       f => rtv%f%out_grdara_rt
       call logmsg('Making an empty file for '//str(varname_grdara_rt,cl_varname))
-      if( make_empty_file(f%path) /= 0 )then
+      if( func_make_empty_file(f%path) /= 0 )then
         info = 1; call errret(); return
       endif
     endif
@@ -164,7 +164,7 @@ integer(4) function write_rt_vrf_grid(rtv, uc) result(info)
     if( output_vrf_rerr_grdara )then
       f => rtv%f%out_rerr_grdara
       call logmsg('Making an empty file for '//str(varname_rerr_grdara,cl_varname))
-      if( make_empty_file(f%path) /= 0 )then
+      if( func_make_empty_file(f%path) /= 0 )then
         info = 1; call errret(); return
       endif
     endif
@@ -172,7 +172,7 @@ integer(4) function write_rt_vrf_grid(rtv, uc) result(info)
     if( output_vrf_grdnum )then
       f => rtv%f%out_grdnum
       call logmsg('Making an empty file for '//str(varname_grdnum,cl_varname))
-      if( make_empty_file(f%path) /= 0 )then
+      if( func_make_empty_file(f%path) /= 0 )then
         info = 1; call errret(); return
       endif
     endif
