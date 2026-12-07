@@ -2025,17 +2025,17 @@ subroutine check_paths(cmn, cmf, mat, opt)
   !-------------------------------------------------------------
   call logent('CaMa-Flood', PRCNAM, MODNAM)
 
-  call traperr( check_permission(cmf%f_nextxy, allow_empty=.false.) )
+  call assert_permission(cmf%f_nextxy, allow_empty=.false.)
   !-------------------------------------------------------------
   ! Case: Untiled
   if( .not. cmn%is_tiled )then
-   call traperr( check_permission(cmf%f_catmxy, allow_empty=.true.) )
+   call assert_permission(cmf%f_catmxy, allow_empty=.true.)
   !-------------------------------------------------------------
   ! Case: Tiled
   else
-    call traperr( check_permission(&
-           cmf%path_list_catmxy, ACTION_READ, &
-           id='cmf%path_list_catmxy', allow_empty=.false.) )
+    call assert_permission(&
+      cmf%path_list_catmxy, ACTION_READ, &
+      id='cmf%path_list_catmxy', allow_empty=.false.)
 
     allocate(cmf%list_path_catmxy(cmn%nTiles))
     if( cmf%dir_rstidx_river        /= '' )&
@@ -2059,12 +2059,12 @@ subroutine check_paths(cmn, cmf, mat, opt)
     do iTile = 1_8, cmn%nTiles
       path => cmf%list_path_catmxy(iTile)
       read(un,"(a)") path
-      path = joined(cmf%dir_catmxy, path)
+      path = joinpath(cmf%dir_catmxy, path)
 
-      call traperr( check_permission(&
-             path, ACTION_READ, &
-             id='cmf%list_path_catmxy('//str(iTile)//')', &
-             allow_empty=.false.) )
+      call assert_permission(&
+        path, ACTION_READ, &
+        id='cmf%list_path_catmxy('//str(iTile)//')', &
+        allow_empty=.false.)
     enddo  ! iTile/
 
     close(un)
@@ -2110,89 +2110,89 @@ subroutine check_paths(cmn, cmf, mat, opt)
       !---------------------------------------------------------
       if( cmf%dir_rstidx_river /= '' )then
         path_out => cmf%list_path_rstidx_river(iTile)
-        path_out = joined(cmf%dir_rstidx_river, path_in)
+        path_out = joinpath(cmf%dir_rstidx_river, path_in)
       endif
 
       if( cmf%dir_rstidx_river_end /= '' )then
         path_out => cmf%list_path_rstidx_river_end(iTile)
-        path_out = joined(cmf%dir_rstidx_river_end, path_in)
+        path_out = joinpath(cmf%dir_rstidx_river_end, path_in)
       endif
 
       if( cmf%dir_rstidx_river_mouth /= '' )then
         path_out => cmf%list_path_rstidx_river_mouth(iTile)
-        path_out = joined(cmf%dir_rstidx_river_mouth, path_in)
+        path_out = joinpath(cmf%dir_rstidx_river_mouth, path_in)
       endif
 
       if( cmf%dir_rstidx_river_inland /= '' )then
         path_out => cmf%list_path_rstidx_river_inland(iTile)
-        path_out = joined(cmf%dir_rstidx_river_inland, path_in)
+        path_out = joinpath(cmf%dir_rstidx_river_inland, path_in)
       endif
 
       if( cmf%dir_rstidx_noriv /= '' )then
         path_out => cmf%list_path_rstidx_noriv(iTile)
-        path_out = joined(cmf%dir_rstidx_noriv, path_in)
+        path_out = joinpath(cmf%dir_rstidx_noriv, path_in)
       endif
 
       if( cmf%dir_rstidx_ocean /= '' )then
         path_out => cmf%list_path_rstidx_ocean(iTile)
-        path_out = joined(cmf%dir_rstidx_ocean, path_in)
+        path_out = joinpath(cmf%dir_rstidx_ocean, path_in)
       endif
 
       if( cmf%dir_rstbsn /= '' )then
         path_out => cmf%list_path_rstbsn(iTile)
-        path_out = joined(cmf%dir_rstbsn, path_in)
+        path_out = joinpath(cmf%dir_rstbsn, path_in)
       endif
       !---------------------------------------------------------
       ! mat
       !---------------------------------------------------------
       if( mat%dir_rstidx_river /= '' )then
         path_out => mat%list_path_rstidx_river(iTile)
-        path_out = joined(mat%dir_rstidx_river, path_in)
+        path_out = joinpath(mat%dir_rstidx_river, path_in)
       endif
 
       if( mat%dir_rstidx_river_end /= '' )then
         path_out => mat%list_path_rstidx_river_end(iTile)
-        path_out = joined(mat%dir_rstidx_river_end, path_in)
+        path_out = joinpath(mat%dir_rstidx_river_end, path_in)
       endif
 
       if( mat%dir_rstidx_river_mouth /= '' )then
         path_out => mat%list_path_rstidx_river_mouth(iTile)
-        path_out = joined(mat%dir_rstidx_river_mouth, path_in)
+        path_out = joinpath(mat%dir_rstidx_river_mouth, path_in)
       endif
 
       if( mat%dir_rstidx_river_inland /= '' )then
         path_out => mat%list_path_rstidx_river_inland(iTile)
-        path_out = joined(mat%dir_rstidx_river_inland, path_in)
+        path_out = joinpath(mat%dir_rstidx_river_inland, path_in)
       endif
 
       if( mat%dir_rstidx_noriv /= '' )then
         path_out => mat%list_path_rstidx_noriv(iTile)
-        path_out = joined(mat%dir_rstidx_noriv, path_in)
+        path_out = joinpath(mat%dir_rstidx_noriv, path_in)
       endif
 
       if( mat%dir_rstidx_bnd_river /= '' )then
         path_out => mat%list_path_rstidx_bnd_river(iTile)
-        path_out = joined(mat%dir_rstidx_bnd_river, path_in)
+        path_out = joinpath(mat%dir_rstidx_bnd_river, path_in)
       endif
 
       if( mat%dir_rstidx_bnd_river_end /= '' )then
         path_out => mat%list_path_rstidx_bnd_river_end(iTile)
-        path_out = joined(mat%dir_rstidx_bnd_river_end, path_in)
+        path_out = joinpath(mat%dir_rstidx_bnd_river_end, path_in)
       endif
 
       if( mat%dir_rstidx_bnd_river_mouth /= '' )then
         path_out => mat%list_path_rstidx_bnd_river_mouth(iTile)
-        path_out = joined(mat%dir_rstidx_bnd_river_mouth, path_in)
+        path_out = joinpath(mat%dir_rstidx_bnd_river_mouth, path_in)
       endif
 
       if( mat%dir_rstidx_bnd_river_inland /= '' )then
         path_out => mat%list_path_rstidx_bnd_river_inland(iTile)
-        path_out = joined(mat%dir_rstidx_bnd_river_inland, path_in)
+        path_out = joinpath(mat%dir_rstidx_bnd_river_inland, path_in)
       endif
 
       if( mat%dir_rstidx_bnd_noriv /= '' )then
         path_out => mat%list_path_rstidx_bnd_noriv(iTile)
-        path_out = joined(mat%dir_rstidx_bnd_noriv, path_in)
+        path_out = joinpath(mat%dir_rstidx_bnd_noriv, path_in)
       endif
     enddo  ! iTile/
 
@@ -2377,222 +2377,222 @@ subroutine check_paths(cmn, cmf, mat, opt)
   !-------------------------------------------------------------
   call logent('Preparing output directories', PRCNAM, MODNAM)
 
-  call traperr( set_opt_mkdir(output=.true., hut=hut_command) )
+  call set_opt_mkdir(echo=.true., hut=hut_command)
   !-------------------------------------------------------------
   call logent('CaMa-Flood', PRCNAM, MODNAM)
 
-  call traperr( set_opt_check_permission(allow_empty=.true.) )
+  call set_opt_assert_permission(allow_empty=.true.)
 
-  call traperr( mkdir(dirname(cmf%f_grdidx_river%path)) )
-  call traperr( mkdir(dirname(cmf%f_grdidx_river_end%path)) )
-  call traperr( mkdir(dirname(cmf%f_grdidx_river_mouth%path)) )
-  call traperr( mkdir(dirname(cmf%f_grdidx_river_inland%path)) )
-  call traperr( mkdir(dirname(cmf%f_grdidx_noriv%path)) )
-  call traperr( mkdir(dirname(cmf%f_grdidx_ocean%path)) )
+  call mkdir(dirname(cmf%f_grdidx_river%path))
+  call mkdir(dirname(cmf%f_grdidx_river_end%path))
+  call mkdir(dirname(cmf%f_grdidx_river_mouth%path))
+  call mkdir(dirname(cmf%f_grdidx_river_inland%path))
+  call mkdir(dirname(cmf%f_grdidx_noriv%path))
+  call mkdir(dirname(cmf%f_grdidx_ocean%path))
 
-  call traperr( check_permission(cmf%f_grdidx_river) )
-  call traperr( check_permission(cmf%f_grdidx_river_end) )
-  call traperr( check_permission(cmf%f_grdidx_river_mouth) )
-  call traperr( check_permission(cmf%f_grdidx_river_inland) )
-  call traperr( check_permission(cmf%f_grdidx_noriv) )
-  call traperr( check_permission(cmf%f_grdidx_ocean) )
+  call assert_permission(cmf%f_grdidx_river)
+  call assert_permission(cmf%f_grdidx_river_end)
+  call assert_permission(cmf%f_grdidx_river_mouth)
+  call assert_permission(cmf%f_grdidx_river_inland)
+  call assert_permission(cmf%f_grdidx_noriv)
+  call assert_permission(cmf%f_grdidx_ocean)
 
   if( .not. cmn%is_tiled )then
-    call traperr( mkdir(dirname(cmf%f_rstidx_river%path)) )
-    call traperr( mkdir(dirname(cmf%f_rstidx_river_end%path)) )
-    call traperr( mkdir(dirname(cmf%f_rstidx_river_mouth%path)) )
-    call traperr( mkdir(dirname(cmf%f_rstidx_river_inland%path)) )
-    call traperr( mkdir(dirname(cmf%f_rstidx_noriv%path)) )
-    call traperr( mkdir(dirname(cmf%f_rstidx_ocean%path)) )
-    call traperr( mkdir(dirname(cmf%f_rstbsn%path)) )
+    call mkdir(dirname(cmf%f_rstidx_river%path))
+    call mkdir(dirname(cmf%f_rstidx_river_end%path))
+    call mkdir(dirname(cmf%f_rstidx_river_mouth%path))
+    call mkdir(dirname(cmf%f_rstidx_river_inland%path))
+    call mkdir(dirname(cmf%f_rstidx_noriv%path))
+    call mkdir(dirname(cmf%f_rstidx_ocean%path))
+    call mkdir(dirname(cmf%f_rstbsn%path))
 
-    call traperr( check_permission(cmf%f_rstidx_river) )
-    call traperr( check_permission(cmf%f_rstidx_river_end) )
-    call traperr( check_permission(cmf%f_rstidx_river_mouth) )
-    call traperr( check_permission(cmf%f_rstidx_river_inland) )
-    call traperr( check_permission(cmf%f_rstidx_noriv) )
-    call traperr( check_permission(cmf%f_rstidx_ocean) )
-    call traperr( check_permission(cmf%f_rstbsn) )
+    call assert_permission(cmf%f_rstidx_river)
+    call assert_permission(cmf%f_rstidx_river_end)
+    call assert_permission(cmf%f_rstidx_river_mouth)
+    call assert_permission(cmf%f_rstidx_river_inland)
+    call assert_permission(cmf%f_rstidx_noriv)
+    call assert_permission(cmf%f_rstidx_ocean)
+    call assert_permission(cmf%f_rstbsn)
   else
     if( cmf%dir_rstidx_river /= '' )then
-      call traperr( mkdir(cmf%dir_rstidx_river) )
-      call traperr( try_make_empty_file(cmf%dir_rstidx_river) )
+      call mkdir(cmf%dir_rstidx_river)
+      call try_make_empty_file(cmf%dir_rstidx_river)
     endif
 
     if( cmf%dir_rstidx_river_end /= '' )then
-      call traperr( mkdir(cmf%dir_rstidx_river_end) )
-      call traperr( try_make_empty_file(cmf%dir_rstidx_river_end) )
+      call mkdir(cmf%dir_rstidx_river_end)
+      call try_make_empty_file(cmf%dir_rstidx_river_end)
     endif
 
     if( cmf%dir_rstidx_river_mouth /= '' )then
-      call traperr( mkdir(cmf%dir_rstidx_river_mouth) )
-      call traperr( try_make_empty_file(cmf%dir_rstidx_river_mouth) )
+      call mkdir(cmf%dir_rstidx_river_mouth)
+      call try_make_empty_file(cmf%dir_rstidx_river_mouth)
     endif
 
     if( cmf%dir_rstidx_river_inland /= '' )then
-      call traperr( mkdir(cmf%dir_rstidx_river_inland) )
-      call traperr( try_make_empty_file(cmf%dir_rstidx_river_inland) )
+      call mkdir(cmf%dir_rstidx_river_inland)
+      call try_make_empty_file(cmf%dir_rstidx_river_inland)
     endif
 
     if( cmf%dir_rstidx_noriv /= '' )then
-      call traperr( mkdir(cmf%dir_rstidx_noriv) )
-      call traperr( try_make_empty_file(cmf%dir_rstidx_noriv) )
+      call mkdir(cmf%dir_rstidx_noriv)
+      call try_make_empty_file(cmf%dir_rstidx_noriv)
     endif
 
     if( cmf%dir_rstidx_ocean /= '' )then
-      call traperr( mkdir(cmf%dir_rstidx_ocean) )
-      call traperr( try_make_empty_file(cmf%dir_rstidx_ocean) )
+      call mkdir(cmf%dir_rstidx_ocean)
+      call try_make_empty_file(cmf%dir_rstidx_ocean)
     endif
 
     if( cmf%dir_rstbsn /= '' )then
-      call traperr( mkdir(cmf%dir_rstbsn) )
-      call traperr( try_make_empty_file(cmf%dir_rstbsn) )
+      call mkdir(cmf%dir_rstbsn)
+      call try_make_empty_file(cmf%dir_rstbsn)
     endif
   endif
 
-  call traperr( init_opt_check_permission('allow_empty') )
+  call init_opt_assert_permission('allow_empty')
 
   call logext()
   !-------------------------------------------------------------
   call logent('MATSIRO', PRCNAM, MODNAM)
 
-  call traperr( set_opt_check_permission(allow_empty=.true.) )
+  call set_opt_assert_permission(allow_empty=.true.)
 
-  call traperr( mkdir(dirname(mat%f_grdmsk_river%path)) )
-  call traperr( mkdir(dirname(mat%f_grdmsk_river_end%path)) )
-  call traperr( mkdir(dirname(mat%f_grdmsk_river_mouth%path)) )
-  call traperr( mkdir(dirname(mat%f_grdmsk_river_inland%path)) )
-  call traperr( mkdir(dirname(mat%f_grdmsk_noriv%path)) )
+  call mkdir(dirname(mat%f_grdmsk_river%path))
+  call mkdir(dirname(mat%f_grdmsk_river_end%path))
+  call mkdir(dirname(mat%f_grdmsk_river_mouth%path))
+  call mkdir(dirname(mat%f_grdmsk_river_inland%path))
+  call mkdir(dirname(mat%f_grdmsk_noriv%path))
 
-  call traperr( check_permission(mat%f_grdmsk_river) )
-  call traperr( check_permission(mat%f_grdmsk_river_end) )
-  call traperr( check_permission(mat%f_grdmsk_river_mouth) )
-  call traperr( check_permission(mat%f_grdmsk_river_inland) )
-  call traperr( check_permission(mat%f_grdmsk_noriv) )
+  call assert_permission(mat%f_grdmsk_river)
+  call assert_permission(mat%f_grdmsk_river_end)
+  call assert_permission(mat%f_grdmsk_river_mouth)
+  call assert_permission(mat%f_grdmsk_river_inland)
+  call assert_permission(mat%f_grdmsk_noriv)
 
-  call traperr( mkdir(dirname(mat%f_grdidx_river%path)) )
-  call traperr( mkdir(dirname(mat%f_grdidx_river_end%path)) )
-  call traperr( mkdir(dirname(mat%f_grdidx_river_mouth%path)) )
-  call traperr( mkdir(dirname(mat%f_grdidx_river_inland%path)) )
-  call traperr( mkdir(dirname(mat%f_grdidx_noriv%path)) )
+  call mkdir(dirname(mat%f_grdidx_river%path))
+  call mkdir(dirname(mat%f_grdidx_river_end%path))
+  call mkdir(dirname(mat%f_grdidx_river_mouth%path))
+  call mkdir(dirname(mat%f_grdidx_river_inland%path))
+  call mkdir(dirname(mat%f_grdidx_noriv%path))
 
-  call traperr( check_permission(mat%f_grdidx_river) )
-  call traperr( check_permission(mat%f_grdidx_river_end) )
-  call traperr( check_permission(mat%f_grdidx_river_mouth) )
-  call traperr( check_permission(mat%f_grdidx_river_inland) )
-  call traperr( check_permission(mat%f_grdidx_noriv) )
+  call assert_permission(mat%f_grdidx_river)
+  call assert_permission(mat%f_grdidx_river_end)
+  call assert_permission(mat%f_grdidx_river_mouth)
+  call assert_permission(mat%f_grdidx_river_inland)
+  call assert_permission(mat%f_grdidx_noriv)
 
-  call traperr( mkdir(dirname(mat%f_grdidx_bnd_river%path)) )
-  call traperr( mkdir(dirname(mat%f_grdidx_bnd_river_end%path)) )
-  call traperr( mkdir(dirname(mat%f_grdidx_bnd_river_mouth%path)) )
-  call traperr( mkdir(dirname(mat%f_grdidx_bnd_river_inland%path)) )
-  call traperr( mkdir(dirname(mat%f_grdidx_bnd_noriv%path)) )
+  call mkdir(dirname(mat%f_grdidx_bnd_river%path))
+  call mkdir(dirname(mat%f_grdidx_bnd_river_end%path))
+  call mkdir(dirname(mat%f_grdidx_bnd_river_mouth%path))
+  call mkdir(dirname(mat%f_grdidx_bnd_river_inland%path))
+  call mkdir(dirname(mat%f_grdidx_bnd_noriv%path))
 
-  call traperr( check_permission(mat%f_grdidx_bnd_river) )
-  call traperr( check_permission(mat%f_grdidx_bnd_river_end) )
-  call traperr( check_permission(mat%f_grdidx_bnd_river_mouth) )
-  call traperr( check_permission(mat%f_grdidx_bnd_river_inland) )
-  call traperr( check_permission(mat%f_grdidx_bnd_noriv) )
+  call assert_permission(mat%f_grdidx_bnd_river)
+  call assert_permission(mat%f_grdidx_bnd_river_end)
+  call assert_permission(mat%f_grdidx_bnd_river_mouth)
+  call assert_permission(mat%f_grdidx_bnd_river_inland)
+  call assert_permission(mat%f_grdidx_bnd_noriv)
 
-  call traperr( mkdir(dirname(mat%f_grdidx_mkbnd_river%path)) )
-  call traperr( mkdir(dirname(mat%f_grdidx_mkbnd_noriv%path)) )
+  call mkdir(dirname(mat%f_grdidx_mkbnd_river%path))
+  call mkdir(dirname(mat%f_grdidx_mkbnd_noriv%path))
 
-  call traperr( check_permission(mat%f_grdidx_mkbnd_river) )
-  call traperr( check_permission(mat%f_grdidx_mkbnd_noriv) )
+  call assert_permission(mat%f_grdidx_mkbnd_river)
+  call assert_permission(mat%f_grdidx_mkbnd_noriv)
 
   if( .not. cmn%is_tiled )then
-    call traperr( mkdir(dirname(mat%f_rstidx_river%path)) )
-    call traperr( mkdir(dirname(mat%f_rstidx_river_end%path)) )
-    call traperr( mkdir(dirname(mat%f_rstidx_river_mouth%path)) )
-    call traperr( mkdir(dirname(mat%f_rstidx_river_inland%path)) )
-    call traperr( mkdir(dirname(mat%f_rstidx_noriv%path)) )
+    call mkdir(dirname(mat%f_rstidx_river%path))
+    call mkdir(dirname(mat%f_rstidx_river_end%path))
+    call mkdir(dirname(mat%f_rstidx_river_mouth%path))
+    call mkdir(dirname(mat%f_rstidx_river_inland%path))
+    call mkdir(dirname(mat%f_rstidx_noriv%path))
 
-    call traperr( check_permission(mat%f_rstidx_river) )
-    call traperr( check_permission(mat%f_rstidx_river_end) )
-    call traperr( check_permission(mat%f_rstidx_river_mouth) )
-    call traperr( check_permission(mat%f_rstidx_river_inland) )
-    call traperr( check_permission(mat%f_rstidx_noriv) )
+    call assert_permission(mat%f_rstidx_river)
+    call assert_permission(mat%f_rstidx_river_end)
+    call assert_permission(mat%f_rstidx_river_mouth)
+    call assert_permission(mat%f_rstidx_river_inland)
+    call assert_permission(mat%f_rstidx_noriv)
 
-    call traperr( mkdir(dirname(mat%f_rstidx_bnd_river%path)) )
-    call traperr( mkdir(dirname(mat%f_rstidx_bnd_river_end%path)) )
-    call traperr( mkdir(dirname(mat%f_rstidx_bnd_river_mouth%path)) )
-    call traperr( mkdir(dirname(mat%f_rstidx_bnd_river_inland%path)) )
-    call traperr( mkdir(dirname(mat%f_rstidx_bnd_noriv%path)) )
+    call mkdir(dirname(mat%f_rstidx_bnd_river%path))
+    call mkdir(dirname(mat%f_rstidx_bnd_river_end%path))
+    call mkdir(dirname(mat%f_rstidx_bnd_river_mouth%path))
+    call mkdir(dirname(mat%f_rstidx_bnd_river_inland%path))
+    call mkdir(dirname(mat%f_rstidx_bnd_noriv%path))
 
-    call traperr( check_permission(mat%f_rstidx_bnd_river) )
-    call traperr( check_permission(mat%f_rstidx_bnd_river_end) )
-    call traperr( check_permission(mat%f_rstidx_bnd_river_mouth) )
-    call traperr( check_permission(mat%f_rstidx_bnd_river_inland) )
-    call traperr( check_permission(mat%f_rstidx_bnd_noriv) )
+    call assert_permission(mat%f_rstidx_bnd_river)
+    call assert_permission(mat%f_rstidx_bnd_river_end)
+    call assert_permission(mat%f_rstidx_bnd_river_mouth)
+    call assert_permission(mat%f_rstidx_bnd_river_inland)
+    call assert_permission(mat%f_rstidx_bnd_noriv)
 
-    call traperr( mkdir(dirname(mat%f_rstidx_mkbnd_river%path)) )
-    call traperr( mkdir(dirname(mat%f_rstidx_mkbnd_noriv%path)) )
+    call mkdir(dirname(mat%f_rstidx_mkbnd_river%path))
+    call mkdir(dirname(mat%f_rstidx_mkbnd_noriv%path))
 
-    call traperr( check_permission(mat%f_rstidx_mkbnd_river) )
-    call traperr( check_permission(mat%f_rstidx_mkbnd_noriv) )
+    call assert_permission(mat%f_rstidx_mkbnd_river)
+    call assert_permission(mat%f_rstidx_mkbnd_noriv)
   else
     if( mat%dir_rstidx_river /= '' )then
-      call traperr( mkdir(mat%dir_rstidx_river) )
-      call traperr( try_make_empty_file(mat%dir_rstidx_river) )
+      call mkdir(mat%dir_rstidx_river)
+      call try_make_empty_file(mat%dir_rstidx_river)
     endif
 
     if( mat%dir_rstidx_river_end /= '' )then
-      call traperr( mkdir(mat%dir_rstidx_river_end) )
-      call traperr( try_make_empty_file(mat%dir_rstidx_river_end) )
+      call mkdir(mat%dir_rstidx_river_end)
+      call try_make_empty_file(mat%dir_rstidx_river_end)
     endif
 
     if( mat%dir_rstidx_river_mouth /= '' )then
-      call traperr( mkdir(mat%dir_rstidx_river_mouth) )
-      call traperr( try_make_empty_file(mat%dir_rstidx_river_mouth) )
+      call mkdir(mat%dir_rstidx_river_mouth)
+      call try_make_empty_file(mat%dir_rstidx_river_mouth)
     endif
 
     if( mat%dir_rstidx_river_inland /= '' )then
-      call traperr( mkdir(mat%dir_rstidx_river_inland) )
-      call traperr( try_make_empty_file(mat%dir_rstidx_river_inland) )
+      call mkdir(mat%dir_rstidx_river_inland)
+      call try_make_empty_file(mat%dir_rstidx_river_inland)
     endif
 
     if( mat%dir_rstidx_noriv /= '' )then
-      call traperr( mkdir(mat%dir_rstidx_noriv) )
-      call traperr( try_make_empty_file(mat%dir_rstidx_noriv) )
+      call mkdir(mat%dir_rstidx_noriv)
+      call try_make_empty_file(mat%dir_rstidx_noriv)
     endif
 
     if( mat%dir_rstidx_bnd_river /= '' )then
-      call traperr( mkdir(mat%dir_rstidx_bnd_river) )
-      call traperr( try_make_empty_file(mat%dir_rstidx_bnd_river) )
+      call mkdir(mat%dir_rstidx_bnd_river)
+      call try_make_empty_file(mat%dir_rstidx_bnd_river)
     endif
 
     if( mat%dir_rstidx_bnd_river_end /= '' )then
-      call traperr( mkdir(mat%dir_rstidx_bnd_river_end) )
-      call traperr( try_make_empty_file(mat%dir_rstidx_bnd_river_end) )
+      call mkdir(mat%dir_rstidx_bnd_river_end)
+      call try_make_empty_file(mat%dir_rstidx_bnd_river_end)
     endif
 
     if( mat%dir_rstidx_bnd_river_mouth /= '' )then
-      call traperr( mkdir(mat%dir_rstidx_bnd_river_mouth) )
-      call traperr( try_make_empty_file(mat%dir_rstidx_bnd_river_mouth) )
+      call mkdir(mat%dir_rstidx_bnd_river_mouth)
+      call try_make_empty_file(mat%dir_rstidx_bnd_river_mouth)
     endif
 
     if( mat%dir_rstidx_bnd_river_inland /= '' )then
-      call traperr( mkdir(mat%dir_rstidx_bnd_river_inland) )
-      call traperr( try_make_empty_file(mat%dir_rstidx_bnd_river_inland) )
+      call mkdir(mat%dir_rstidx_bnd_river_inland)
+      call try_make_empty_file(mat%dir_rstidx_bnd_river_inland)
     endif
 
     if( mat%dir_rstidx_bnd_noriv /= '' )then
-      call traperr( mkdir(mat%dir_rstidx_bnd_noriv) )
-      call traperr( try_make_empty_file(mat%dir_rstidx_bnd_noriv) )
+      call mkdir(mat%dir_rstidx_bnd_noriv)
+      call try_make_empty_file(mat%dir_rstidx_bnd_noriv)
     endif
 
     if( mat%dir_rstidx_mkbnd_river /= '' )then
-      call traperr( mkdir(mat%dir_rstidx_mkbnd_river) )
-      call traperr( try_make_empty_file(mat%dir_rstidx_mkbnd_river) )
+      call mkdir(mat%dir_rstidx_mkbnd_river)
+      call try_make_empty_file(mat%dir_rstidx_mkbnd_river)
     endif
 
     if( mat%dir_rstidx_mkbnd_noriv /= '' )then
-      call traperr( mkdir(mat%dir_rstidx_mkbnd_noriv) )
-      call traperr( try_make_empty_file(mat%dir_rstidx_mkbnd_noriv) )
+      call mkdir(mat%dir_rstidx_mkbnd_noriv)
+      call try_make_empty_file(mat%dir_rstidx_mkbnd_noriv)
     endif
   endif
 
-  call traperr( init_opt_check_permission('allow_empty') )
+  call init_opt_assert_permission('allow_empty')
 
   call logext()
   !-------------------------------------------------------------
