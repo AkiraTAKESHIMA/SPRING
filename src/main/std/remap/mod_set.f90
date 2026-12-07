@@ -2255,25 +2255,25 @@ subroutine check_paths(s, t, rt, opt_sys)
     ! Case: Latlon
     case( MESHTYPE__LATLON )
       fl => a%latlon%f_latlon_in
-      call traperr( check_permission(fl%lon, allow_empty=.true.) )
-      call traperr( check_permission(fl%lat, allow_empty=.true.) )
+      call assert_permission(fl%lon, allow_empty=.true.)
+      call assert_permission(fl%lat, allow_empty=.true.)
     !-----------------------------------------------------------
     ! Case: Raster
     case( MESHTYPE__RASTER )
       fr => a%raster%f_raster_in
-      call traperr( check_permission(fr%idx, allow_empty=.true.) )
-      call traperr( check_permission(fr%ara, allow_empty=.true.) )
-      call traperr( check_permission(fr%wgt, allow_empty=.true.) )
+      call assert_permission(fr%idx, allow_empty=.true.)
+      call assert_permission(fr%ara, allow_empty=.true.)
+      call assert_permission(fr%wgt, allow_empty=.true.)
     !-----------------------------------------------------------
     ! Case: Polygon
     case( MESHTYPE__POLYGON )
       fp => a%polygon%f_polygon_in
-      call traperr( check_permission(fp%lon   , allow_empty=.true.) )
-      call traperr( check_permission(fp%lat   , allow_empty=.true.) )
-      call traperr( check_permission(fp%x     , allow_empty=.true.) )
-      call traperr( check_permission(fp%y     , allow_empty=.true.) )
-      call traperr( check_permission(fp%z     , allow_empty=.true.) )
-      call traperr( check_permission(fp%arctyp, allow_empty=.true.) )
+      call assert_permission(fp%lon   , allow_empty=.true.)
+      call assert_permission(fp%lat   , allow_empty=.true.)
+      call assert_permission(fp%x     , allow_empty=.true.)
+      call assert_permission(fp%y     , allow_empty=.true.)
+      call assert_permission(fp%z     , allow_empty=.true.)
+      call assert_permission(fp%arctyp, allow_empty=.true.)
     !-----------------------------------------------------------
     ! Case: ERROR
     case default
@@ -2283,9 +2283,9 @@ subroutine check_paths(s, t, rt, opt_sys)
     ! Fundamental grid data
     !-----------------------------------------------------------
     fg_in => a%cmn%f_grid_in
-    call traperr( check_permission(fg_in%idx, allow_empty=.true.) )
-    call traperr( check_permission(fg_in%ara, allow_empty=.true.) )
-    call traperr( check_permission(fg_in%wgt, allow_empty=.true.) )
+    call assert_permission(fg_in%idx, allow_empty=.true.)
+    call assert_permission(fg_in%ara, allow_empty=.true.)
+    call assert_permission(fg_in%wgt, allow_empty=.true.)
   enddo  ! iGs/
 
   call logext()
@@ -2339,41 +2339,41 @@ subroutine check_paths(s, t, rt, opt_sys)
   !-------------------------------------------------------------
   call logent('Preparing output directories and files', PRCNAM, MODNAM)
 
-  call traperr( set_opt_mkdir(output=.true., hut=hut_command) )
+  call set_opt_mkdir(echo=.true., hut=hut_command)
 
-  call traperr( mkdir(opt_sys%dir_im) )
-  call traperr( try_make_empty_file(opt_sys%dir_im) )
+  call mkdir(opt_sys%dir_im)
+  call try_make_empty_file(opt_sys%dir_im)
 
   rtm => rt%main
 
-  call traperr( mkdir(dirname(rtm%f%sidx%path)) )
-  call traperr( mkdir(dirname(rtm%f%tidx%path)) )
-  call traperr( mkdir(dirname(rtm%f%area%path)) )
-  call traperr( mkdir(dirname(rtm%f%coef%path)) )
+  call mkdir(dirname(rtm%f%sidx%path))
+  call mkdir(dirname(rtm%f%tidx%path))
+  call mkdir(dirname(rtm%f%area%path))
+  call mkdir(dirname(rtm%f%coef%path))
 
-  call traperr( check_permission(rtm%f%sidx, allow_empty=.true.) )
-  call traperr( check_permission(rtm%f%tidx, allow_empty=.true.) )
-  call traperr( check_permission(rtm%f%area, allow_empty=.true.) )
-  call traperr( check_permission(rtm%f%coef, allow_empty=.true.) )
+  call assert_permission(rtm%f%sidx, allow_empty=.true.)
+  call assert_permission(rtm%f%tidx, allow_empty=.true.)
+  call assert_permission(rtm%f%area, allow_empty=.true.)
+  call assert_permission(rtm%f%coef, allow_empty=.true.)
 
   do iGs = 1, 2
     call select_rt_vrf(iGs, rt, rtv)
 
-    call traperr( mkdir(dirname(rtv%f%out_grdidx%path)) )
-    call traperr( mkdir(dirname(rtv%f%out_grdara_true%path)) )
-    call traperr( mkdir(dirname(rtv%f%out_grdara_rt%path)) )
-    call traperr( mkdir(dirname(rtv%f%out_rerr_grdara%path)) )
-    call traperr( mkdir(dirname(rtv%f%out_grdnum%path)) )
-    call traperr( mkdir(dirname(rtv%f%out_iarea_sum%path)) )
-    call traperr( mkdir(dirname(rtv%f%out_iratio_sum%path)) )
+    call mkdir(dirname(rtv%f%out_grdidx%path))
+    call mkdir(dirname(rtv%f%out_grdara_true%path))
+    call mkdir(dirname(rtv%f%out_grdara_rt%path))
+    call mkdir(dirname(rtv%f%out_rerr_grdara%path))
+    call mkdir(dirname(rtv%f%out_grdnum%path))
+    call mkdir(dirname(rtv%f%out_iarea_sum%path))
+    call mkdir(dirname(rtv%f%out_iratio_sum%path))
 
-    call traperr( check_permission(rtv%f%out_grdidx     , allow_empty=.true.) )
-    call traperr( check_permission(rtv%f%out_grdara_true, allow_empty=.true.) )
-    call traperr( check_permission(rtv%f%out_grdara_rt  , allow_empty=.true.) )
-    call traperr( check_permission(rtv%f%out_rerr_grdara, allow_empty=.true.) )
-    call traperr( check_permission(rtv%f%out_grdnum     , allow_empty=.true.) )
-    call traperr( check_permission(rtv%f%out_iarea_sum  , allow_empty=.true.) )
-    call traperr( check_permission(rtv%f%out_iratio_sum , allow_empty=.true.) )
+    call assert_permission(rtv%f%out_grdidx     , allow_empty=.true.)
+    call assert_permission(rtv%f%out_grdara_true, allow_empty=.true.)
+    call assert_permission(rtv%f%out_grdara_rt  , allow_empty=.true.)
+    call assert_permission(rtv%f%out_rerr_grdara, allow_empty=.true.)
+    call assert_permission(rtv%f%out_grdnum     , allow_empty=.true.)
+    call assert_permission(rtv%f%out_iarea_sum  , allow_empty=.true.)
+    call assert_permission(rtv%f%out_iratio_sum , allow_empty=.true.)
   enddo  ! iGs/
 
   ! Grid values for remapping
@@ -2381,14 +2381,14 @@ subroutine check_paths(s, t, rt, opt_sys)
   fg_in => s%cmn%f_grid_in
   do iFile = 1, fg_in%nFiles_val
     f => fg_in%val(iFile)
-    call traperr( check_permission(f, allow_empty=.true.) )
+    call assert_permission(f, allow_empty=.true.)
   enddo
 
   fg_out => t%cmn%f_grid_out
   do iFile = 1, fg_out%nFiles_val
     f => fg_out%val(iFile)
-    call traperr( mkdir(dirname(f%path)) )
-    call traperr( check_permission(f, allow_empty=.true.) )
+    call mkdir(dirname(f%path))
+    call assert_permission(f, allow_empty=.true.)
   enddo
 
   call logext()

@@ -430,14 +430,14 @@ integer(4) function make_regions(&
   !-------------------------------------------------------------
   if( .false. )then
     dir = 'out/tmp/remap_regions'
-    if( mkdir(dir) /= 0 )then
+    if( func_mkdir(dir) /= 0 )then
       info = 1; call errret(); return
     endif
 
     un = unit_number()
-    path = joined(dir, &
-                  'regions_'//str(agp%nam)//'_to_'//str(bgp%nam)//'_'//&
-                  str(RATIO_THRESH,'f3.1')//'.txt')
+    path = joinpath(dir, &
+      'regions_'//str(agp%nam)//'_to_'//str(bgp%nam)//'_'//&
+      str(RATIO_THRESH,'f3.1')//'.txt')
     call logmsg('Write '//str(path))
     open(un, file=path, status='replace')
     write(un,"(2(1x,a,1x,i0))") 'naij', rgn%maij, 'nbij', rgn%mbij

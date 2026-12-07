@@ -154,7 +154,7 @@ subroutine read_settings(input, output, opt)
               '\nAutomatically set to "'//str(opt%sys%dir_im)//'".')
   endif
 
-  output%path_grid_im = joined(opt%sys%dir_im, 'spring.grid.im')
+  output%path_grid_im = joinpath(opt%sys%dir_im, 'spring.grid.im')
 
   call logext()
   !-------------------------------------------------------------
@@ -961,25 +961,25 @@ subroutine check_paths(input, output, opt_sys)
   do iFile_rt = 1, input%nFiles_rt
     f_rt => input%list_f_rt(iFile_rt)
 
-    call traperr( check_permission(f_rt%f_sidx) )
-    call traperr( check_permission(f_rt%f_tidx) )
-    call traperr( check_permission(f_rt%f_area) )
-    call traperr( check_permission(f_rt%f_coef) )
+    call assert_permission(f_rt%f_sidx)
+    call assert_permission(f_rt%f_tidx)
+    call assert_permission(f_rt%f_area)
+    call assert_permission(f_rt%f_coef)
 
-    call traperr( check_file_size(f_rt%f_sidx) )
-    call traperr( check_file_size(f_rt%f_tidx) )
-    call traperr( check_file_size(f_rt%f_area) )
-    call traperr( check_file_size(f_rt%f_coef) )
+    call assert_file_size(f_rt%f_sidx)
+    call assert_file_size(f_rt%f_tidx)
+    call assert_file_size(f_rt%f_area)
+    call assert_file_size(f_rt%f_coef)
   enddo
 
   do iFile_grid = 1, input%nFiles_grid
     f_grid => input%list_f_grid(iFile_grid)
 
-    call traperr( check_permission(f_grid%f_idx) )
-    call traperr( check_permission(f_grid%f_ara) )
+    call assert_permission(f_grid%f_idx)
+    call assert_permission(f_grid%f_ara)
 
-    call traperr( check_file_size(f_grid%f_idx) )
-    call traperr( check_file_size(f_grid%f_ara) )
+    call assert_file_size(f_grid%f_idx)
+    call assert_file_size(f_grid%f_ara)
   enddo
 
   call logext()
@@ -1004,23 +1004,23 @@ subroutine check_paths(input, output, opt_sys)
   !-------------------------------------------------------------
   call logent('Preparing output directories', PRCNAM, MODNAM)
 
-  call traperr( set_opt_mkdir(.true., hut_command) )
+  call set_opt_mkdir(.true., hut_command)
 
-  call traperr( mkdir(dirname(output%f_grid%f_idx%path)) )
-  call traperr( mkdir(dirname(output%f_grid%f_ara%path)) )
+  call mkdir(dirname(output%f_grid%f_idx%path))
+  call mkdir(dirname(output%f_grid%f_ara%path))
 
-  call traperr( try_make_empty_file(dirname(output%f_grid%f_idx%path)) )
-  call traperr( try_make_empty_file(dirname(output%f_grid%f_ara%path)) )
+  call try_make_empty_file(dirname(output%f_grid%f_idx%path))
+  call try_make_empty_file(dirname(output%f_grid%f_ara%path))
 
-  call traperr( mkdir(dirname(rtm%f%sidx%path)) )
-  call traperr( mkdir(dirname(rtm%f%tidx%path)) )
-  call traperr( mkdir(dirname(rtm%f%area%path)) )
-  call traperr( mkdir(dirname(rtm%f%coef%path)) )
+  call mkdir(dirname(rtm%f%sidx%path))
+  call mkdir(dirname(rtm%f%tidx%path))
+  call mkdir(dirname(rtm%f%area%path))
+  call mkdir(dirname(rtm%f%coef%path))
 
-  call traperr( try_make_empty_file(dirname(rtm%f%sidx%path)) )
-  call traperr( try_make_empty_file(dirname(rtm%f%tidx%path)) )
-  call traperr( try_make_empty_file(dirname(rtm%f%area%path)) )
-  call traperr( try_make_empty_file(dirname(rtm%f%coef%path)) )
+  call try_make_empty_file(dirname(rtm%f%sidx%path))
+  call try_make_empty_file(dirname(rtm%f%tidx%path))
+  call try_make_empty_file(dirname(rtm%f%area%path))
+  call try_make_empty_file(dirname(rtm%f%coef%path))
 
   call logext()
   !-------------------------------------------------------------

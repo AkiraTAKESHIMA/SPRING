@@ -120,7 +120,7 @@ subroutine remove_im(path, rm)
   !
   !-------------------------------------------------------------
   if( path /= '' )then
-    call traperr( remove(path) )
+    call remove(path)
   endif
   !-------------------------------------------------------------
   call logret(PRCNAM, MODNAM)

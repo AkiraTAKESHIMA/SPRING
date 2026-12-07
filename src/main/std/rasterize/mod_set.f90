@@ -1631,11 +1631,11 @@ subroutine check_paths(s, t, dout, opt_sys)
     sfl => s%latlon%f_latlon_in
     sfg_in => s%latlon%f_grid_in
 
-    call traperr( check_permission(sfl%lon, allow_empty=.true.) )
-    call traperr( check_permission(sfl%lat, allow_empty=.true.) )
+    call assert_permission(sfl%lon, allow_empty=.true.)
+    call assert_permission(sfl%lat, allow_empty=.true.)
 
     do iFile = 1, sfg_in%nFiles_val
-      call traperr( check_permission(sfg_in%val(iFile), allow_empty=.false.) )
+      call assert_permission(sfg_in%val(iFile), allow_empty=.false.)
     enddo
   !-------------------------------------------------------------
   ! Case: Raster
@@ -1650,15 +1650,15 @@ subroutine check_paths(s, t, dout, opt_sys)
     sfp => s%polygon%f_polygon_in
     sfg_in => s%polygon%f_grid_in
 
-    call traperr( check_permission(sfp%lon   , allow_empty=.true.) )
-    call traperr( check_permission(sfp%lat   , allow_empty=.true.) )
-    call traperr( check_permission(sfp%x     , allow_empty=.true.) )
-    call traperr( check_permission(sfp%y     , allow_empty=.true.) )
-    call traperr( check_permission(sfp%z     , allow_empty=.true.) )
-    call traperr( check_permission(sfp%arctyp, allow_empty=.true.) )
+    call assert_permission(sfp%lon   , allow_empty=.true.)
+    call assert_permission(sfp%lat   , allow_empty=.true.)
+    call assert_permission(sfp%x     , allow_empty=.true.)
+    call assert_permission(sfp%y     , allow_empty=.true.)
+    call assert_permission(sfp%z     , allow_empty=.true.)
+    call assert_permission(sfp%arctyp, allow_empty=.true.)
 
     do iFile = 1, sfg_in%nFiles_val
-      call traperr( check_permission(sfg_in%val(iFile), allow_empty=.true.) )
+      call assert_permission(sfg_in%val(iFile), allow_empty=.true.)
     enddo
   !-------------------------------------------------------------
   ! Case: ERROR
@@ -1685,17 +1685,17 @@ subroutine check_paths(s, t, dout, opt_sys)
   !-------------------------------------------------------------
   call logent('Preparing output directories', PRCNAM, MODNAM)
 
-  call traperr( set_opt_mkdir(output=.true., hut=hut_command) )
+  call set_opt_mkdir(echo=.true., hut=hut_command)
 
-  call traperr( mkdir(dirname(dout%f_mask%path)) )
-  call traperr( mkdir(dirname(dout%f_iratio_sum%path)) )
-  call traperr( mkdir(dirname(dout%f_iarea_sum%path)) )
-  call traperr( mkdir(dirname(dout%f_idx%path)) )
+  call mkdir(dirname(dout%f_mask%path))
+  call mkdir(dirname(dout%f_iratio_sum%path))
+  call mkdir(dirname(dout%f_iarea_sum%path))
+  call mkdir(dirname(dout%f_idx%path))
 
-  call traperr( check_permission(dout%f_mask      , allow_empty=.true.) )
-  call traperr( check_permission(dout%f_iratio_sum, allow_empty=.true.) )
-  call traperr( check_permission(dout%f_iarea_sum , allow_empty=.true.) )
-  call traperr( check_permission(dout%f_idx       , allow_empty=.true.) )
+  call assert_permission(dout%f_mask      , allow_empty=.true.)
+  call assert_permission(dout%f_iratio_sum, allow_empty=.true.)
+  call assert_permission(dout%f_iarea_sum , allow_empty=.true.)
+  call assert_permission(dout%f_idx       , allow_empty=.true.)
 
   call logext()
   !-------------------------------------------------------------

@@ -142,7 +142,7 @@ integer(4) function write_rt_main(rtm) result(info)
     f => rtm%f%sidx
     if( f%path /= '' )then
       call logmsg('Writing sidx '//str(fileinfo(f))//' (empty)')
-      if( make_empty_file(f%path) /= 0 )then
+      if( func_make_empty_file(f%path) /= 0 )then
         info = 1; call errret(); return
       endif
     endif
@@ -150,7 +150,7 @@ integer(4) function write_rt_main(rtm) result(info)
     f => rtm%f%tidx
     if( f%path /= '' )then
       call logmsg('Writing tidx '//str(fileinfo(f))//' (empty)')
-      if( make_empty_file(f%path) /= 0 )then
+      if( func_make_empty_file(f%path) /= 0 )then
         info = 1; call errret(); return
       endif
     endif
@@ -158,7 +158,7 @@ integer(4) function write_rt_main(rtm) result(info)
     f => rtm%f%area
     if( f%path /= '' )then
       call logmsg('Writing area '//str(fileinfo(f))//' (empty)')
-      if( make_empty_file(f%path) /= 0 )then
+      if( func_make_empty_file(f%path) /= 0 )then
         info = 1; call errret(); return
       endif
     endif
@@ -166,7 +166,7 @@ integer(4) function write_rt_main(rtm) result(info)
     f => rtm%f%coef
     if( f%path /= '' )then
       call logmsg('Writing coef '//str(fileinfo(f))//' (empty)')
-      if( make_empty_file(f%path) /= 0 )then
+      if( func_make_empty_file(f%path) /= 0 )then
         info = 1; call errret(); return
       endif
     endif
