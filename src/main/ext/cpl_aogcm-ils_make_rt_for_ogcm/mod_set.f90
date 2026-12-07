@@ -1169,35 +1169,35 @@ subroutine check_paths(&
   !-------------------------------------------------------------
   call logent('Checking permissions of input files', PRCNAM, MODNAM)
 
-  call traperr( check_permission(rtmi%f%sidx) )
-  call traperr( check_permission(rtmi%f%tidx) )
-  call traperr( check_permission(rtmi%f%area) )
-  call traperr( check_permission(rtmi%f%coef) )
+  call assert_permission(rtmi%f%sidx)
+  call assert_permission(rtmi%f%tidx)
+  call assert_permission(rtmi%f%area)
+  call assert_permission(rtmi%f%coef)
 
-  call traperr( check_permission(agcm%f_grdidx, allow_empty=.true.) )
-  call traperr( check_permission(agcm%f_grdara) )
-  call traperr( check_permission(agcm%f_grdlon) )
-  call traperr( check_permission(agcm%f_grdlat) )
+  call assert_permission(agcm%f_grdidx, allow_empty=.true.)
+  call assert_permission(agcm%f_grdara)
+  call assert_permission(agcm%f_grdlon)
+  call assert_permission(agcm%f_grdlat)
 
-  call traperr( check_permission(lsm%f_grdidx, allow_empty=.true.) )
-  call traperr( check_permission(lsm%f_grdara) )
-  call traperr( check_permission(lsm%f_grdlon) )
-  call traperr( check_permission(lsm%f_grdlat) )
+  call assert_permission(lsm%f_grdidx, allow_empty=.true.)
+  call assert_permission(lsm%f_grdara)
+  call assert_permission(lsm%f_grdlon)
+  call assert_permission(lsm%f_grdlat)
 
-  call traperr( check_file_size(rtmi%f%sidx) )
-  call traperr( check_file_size(rtmi%f%tidx) )
-  call traperr( check_file_size(rtmi%f%area) )
-  call traperr( check_file_size(rtmi%f%coef) )
+  call assert_file_size(rtmi%f%sidx)
+  call assert_file_size(rtmi%f%tidx)
+  call assert_file_size(rtmi%f%area)
+  call assert_file_size(rtmi%f%coef)
 
-  call traperr( check_file_size(agcm%f_grdidx, allow_empty=.true.) )
-  call traperr( check_file_size(agcm%f_grdara) )
-  call traperr( check_file_size(agcm%f_grdlon) )
-  call traperr( check_file_size(agcm%f_grdlat) )
+  call assert_file_size(agcm%f_grdidx, allow_empty=.true.)
+  call assert_file_size(agcm%f_grdara)
+  call assert_file_size(agcm%f_grdlon)
+  call assert_file_size(agcm%f_grdlat)
 
-  call traperr( check_file_size(lsm%f_grdidx, allow_empty=.true.) )
-  call traperr( check_file_size(lsm%f_grdara) )
-  call traperr( check_file_size(lsm%f_grdlon) )
-  call traperr( check_file_size(lsm%f_grdlat) )
+  call assert_file_size(lsm%f_grdidx, allow_empty=.true.)
+  call assert_file_size(lsm%f_grdara)
+  call assert_file_size(lsm%f_grdlon)
+  call assert_file_size(lsm%f_grdlat)
 
   call logext()
   !-------------------------------------------------------------
@@ -1218,12 +1218,12 @@ subroutine check_paths(&
   !-------------------------------------------------------------
   call logent('Preparing output directories', PRCNAM, MODNAM)
 
-  call traperr( set_opt_mkdir(output=.true., hut=hut_command) )
+  call set_opt_mkdir(echo=.true., hut=hut_command)
 
-  call traperr( mkdir(dirname(rtmo%f%sidx%path)) )
-  call traperr( mkdir(dirname(rtmo%f%tidx%path)) )
-  call traperr( mkdir(dirname(rtmo%f%area%path)) )
-  call traperr( mkdir(dirname(rtmo%f%coef%path)) )
+  call mkdir(dirname(rtmo%f%sidx%path))
+  call mkdir(dirname(rtmo%f%tidx%path))
+  call mkdir(dirname(rtmo%f%area%path))
+  call mkdir(dirname(rtmo%f%coef%path))
 
   call logext()
   !-------------------------------------------------------------
