@@ -13,7 +13,7 @@ import s___const as lconst
 import s___util as lutil
 
 
-def make_rt_untiled(cnf, dataName, landType):
+def make_rt_untiled(cnf, dataName, landType, update_data):
     tileName = 'global'
     dir_tmp = f'{env.dir_tmp}/{dataName}'
 
@@ -33,12 +33,13 @@ def make_rt_untiled(cnf, dataName, landType):
     fp.write(conf.remap.block_options(cnf[k.opt]))
     fp.close()
 
-    f_log = f'{env.dir_log}/{dataName}/{tileName}_{landType}.out'
-    f_err = f'{env.dir_log}/{dataName}/{tileName}_{landType}.err'
-    util.exec_program(const.prog_remap, f_conf, f_log, f_err)
+    if update_data:
+        f_log = f'{env.dir_log}/{dataName}/{tileName}_{landType}.out'
+        f_err = f'{env.dir_log}/{dataName}/{tileName}_{landType}.err'
+        util.exec_program(const.prog_remap, f_conf, f_log, f_err)
 
 
-def make_rt_tiled(cnf, dataName, landType, tileName):
+def make_rt_tiled(cnf, dataName, landType, tileName, update_data):
     mat = copy.deepcopy(cnf[k.m][f'MATSIRO_{landType}'])
     dat = copy.deepcopy(cnf['inputData'][dataName])
 
@@ -85,9 +86,10 @@ def make_rt_tiled(cnf, dataName, landType, tileName):
     fp.write(conf.remap.block_options(cnf[k.opt]))
     fp.close()
 
-    f_log = f'{env.dir_log}/{dataName}/{tileName}_{landType}.out'
-    f_err = f'{env.dir_log}/{dataName}/{tileName}_{landType}.err'
-    util.exec_program(const.prog_remap, f_conf, f_log, f_err)
+    if update_data:
+        f_log = f'{env.dir_log}/{dataName}/{tileName}_{landType}.out'
+        f_err = f'{env.dir_log}/{dataName}/{tileName}_{landType}.err'
+        util.exec_program(const.prog_remap, f_conf, f_log, f_err)
 
 
 def mkdir(dataName, landType):
@@ -96,8 +98,13 @@ def mkdir(dataName, landType):
     os.makedirs(f'{env.dir_log}/{dataName}', exist_ok=True)
 
 
-def driv_make_rt(update_data, cnf, 
-                 dataName_run, landType_run, tileName_run):
+def driv_make_rt(
+    update_data: bool, 
+    cnf: dict, 
+    dataName_run: str, 
+    landType_run: str, 
+    tileName_run: str
+):
     lst_dataName = cnf['inputData'].keys()
 
     if dataName_run is not None and dataName_run not in lst_dataName:
@@ -134,8 +141,7 @@ def driv_make_rt(update_data, cnf,
                     if tileName_run is not None and tileName != tileName_run: continue
 
                     print(f'{dataName} {landType} {tileName}')
-                    if update_data:
-                        make_rt_tiled(cnf, dataName, landType, tileName)
+                    make_rt_tiled(cnf, dataName, landType, tileName, update_data)
 
         else:
             if tileName_run is not None:
@@ -145,12 +151,10 @@ def driv_make_rt(update_data, cnf,
                 if landType_run is not None and landType != landType_run: continue
 
                 print(f'{dataName} {landType}')
-                if update_data:
-                    make_rt_untiled(cnf, dataName, landType)
+                make_rt_untiled(cnf, dataName, landType, update_data)
 
-        if update_data:
-            util.make_slink(f'{env.dir_tmp}/{dataName}',
-                            f'{env.dir_out}/remapping_table/{dataName}')
+        util.make_slink(f'{env.dir_tmp}/{dataName}',
+                        f'{env.dir_out}/remapping_table/{dataName}')
             
 
 def run(update_data, data, land, tile):

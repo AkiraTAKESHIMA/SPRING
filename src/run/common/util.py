@@ -83,9 +83,11 @@ def make_new_f_cnf(cnf):
 
 
 def exec_program(prog, f_conf, f_log, f_err):
-    pc = subprocess.run([prog, f_conf],
-                       stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                       encoding='utf-8')
+    pc = subprocess.run(
+        [prog, f_conf],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        encoding='utf-8'
+    )
 
     with open(f_log, 'w') as fp:
         fp.write(pc.stdout)

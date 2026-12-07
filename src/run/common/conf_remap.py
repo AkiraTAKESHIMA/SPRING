@@ -7,7 +7,7 @@ import const, util
 from conf_make_grid_data import block_options
 
 
-def head(dir_out, fname_report='report'):
+def head(dir_out, fname_report='report') -> str:
     s = f'\
 #\n\
 path_report: "{dir_out}/{fname_report}.txt"\n'
@@ -16,10 +16,11 @@ path_report: "{dir_out}/{fname_report}.txt"\n'
 
 
 def block_mesh(
-  gs: dict, 
-  fin_grdidx: str = None,
-  fin_rstidx: str = None,
-  fin_grdara: str = None):
+    gs: dict, 
+    fin_grdidx: str = None,
+    fin_rstidx: str = None,
+    fin_grdara: str = None
+) -> str:
 
     if gs['type'] == 'latlon':
 
@@ -38,10 +39,10 @@ def block_mesh(
 
 
 def block_mesh_latlon(
-  gs: dict, 
-  fin_grdidx: str,
-  fin_grdara: str,
-):
+    gs: dict, 
+    fin_grdidx: str,
+    fin_grdara: str,
+) -> str:
 
     s = f'\
 \n\
@@ -106,7 +107,7 @@ def block_mesh_raster(
     gs: dict, 
     fin_rstidx: str,
     fin_grdidx: str, fin_grdara: str,
-):
+) -> str:
     s = f'\
 \n\
 [mesh_raster]\n\
@@ -163,7 +164,11 @@ def block_mesh_raster(
     return s
 
 
-def block_mesh_polygon(gs, use_grdara):
+def block_mesh_polygon(
+    gs: dict, 
+    fin_grdidx: str,
+    fin_grdara: str,
+) -> str:
     s = f'\
 \n\
 [mesh_polygon]\n\
@@ -192,13 +197,15 @@ def block_mesh_polygon(gs, use_grdara):
         s += f'\
   f_arctyp: {util.str_file_bin(gs["f_arctyp"])}\n'
 
-    if util.key_val_exist(gs, 'fin_grdidx'):
+    val = util.get_val(gs, fin_grdidx, 'fin_grdidx')
+    if val is not None:
         s += f'\
-  fin_grdidx: {util.str_file_bin(gs["fin_grdidx"])}\n'
+  fin_grdidx: {util.str_file_bin(val)}\n'
 
-    if use_grdara:
+    val = util.get_val(gs, fin_grdara, 'fin_grdara')
+    if val is not None:
         s += f'\
-  fin_grdara: {util.str_file_bin(gs["fin_grdara"])}\n'
+  fin_grdara: {util.str_file_bin(val)}\n'
 
     if util.key_val_exist(gs, 'coord_unit'):
         s += f'\
@@ -220,8 +227,9 @@ def block_mesh_polygon(gs, use_grdara):
 
 
 def block_remapping(
-        rmp, dir_out, 
-        fname_rt_grid='grid', fname_rt_area='area', fname_rt_coef='coef'):
+    rmp, dir_out, 
+    fname_rt_grid='grid', fname_rt_area='area', fname_rt_coef='coef'
+) -> str:
     s = f'\
 \n\
 [remapping]\n\
