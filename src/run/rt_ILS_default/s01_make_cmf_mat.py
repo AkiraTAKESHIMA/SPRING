@@ -28,8 +28,10 @@ def make_links_mat(cnf, lst_landType):
         os.makedirs(dir_out, exist_ok=True)
         MAT = cnf[k.m][f'MATSIRO_{landType}']
         for dname in ['rstidx', 'grdidx', 'grdbndidx']:
-            util.make_slink(f'{os.path.join(MAT["dir"], MAT[f"fin_{dname}"]["path"])}',
-                            f'{dir_out}/{dname}.bin')
+            #print(MAT[f'fin_{dname}']['path'])
+            #util.make_slink(f'{os.path.join(MAT["dir"], MAT[f"fin_{dname}"]["path"])}',
+            #                f'{dir_out}/{dname}.bin')
+            util.make_slink(MAT[f'fin_{dname}']['path'], f'{dir_out}/{dname}.bin')
 
 
 def make_cmf_mat(cnf, update_data):
@@ -127,6 +129,9 @@ def make_cmf_mat(cnf, update_data):
     make_links_mat(cnf, cnf[k.lt])
 
     del(cnf[k.m]['CMF_pre'])
+
+    for key, mesh in cnf[k.m].items():
+        mesh['dir'] = ''
 
 
 def run(update_data):
