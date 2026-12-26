@@ -1,4 +1,4 @@
-# SPRING version 2.5.7
+# SPRING version 2.5.8
 
 ## Author
 
@@ -7,9 +7,9 @@ Chiba University
 
 ## Resources
 
-- [User's Guide](https://drive.google.com/file/d/17KhNHE7XJ060nWIQQG6LIi9mAGLqN4F9/view?usp=sharing)
+- [User's Guide](https://drive.google.com/drive/folders/1GNGQX5tFUFef761MT9ylgZLJJmLzfM-R?usp=drive_link)
 
-- [Sample Data](https://drive.google.com/file/d/14bYGj-3GdmVnwSVRwh36ZSnKH93E0Ocx/view?usp=sharing)
+- [Sample Data](https://drive.google.com/drive/folders/1Fr05HuSK7SDeZMhfL0Oxc03vT33eG7m5?usp=drive_link)
 
 ## License
 
