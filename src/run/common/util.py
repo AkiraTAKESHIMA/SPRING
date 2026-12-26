@@ -84,8 +84,8 @@ def make_new_f_cnf(cnf):
 
 def exec_program(prog, f_conf, f_log, f_err):
     pc = subprocess.run(
-        #[prog, f_conf],
-        ['srun', prog, f_conf],
+        [prog, f_conf],
+        #['srun', prog, f_conf],
         stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         encoding='utf-8'
     )
