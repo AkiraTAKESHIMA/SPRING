@@ -1,6 +1,6 @@
 {
   "dir_top": "<Top directory of SPRING>",
-  "runName": "sample",
+  "runName": "sample_FLOW_v422_glb30min",
   "landTypes": ["river", "noriv"],
   "meshes": {
     "CMF": {

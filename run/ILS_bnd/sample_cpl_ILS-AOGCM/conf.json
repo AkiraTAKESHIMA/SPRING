@@ -1,6 +1,6 @@
 {
   "dir_top": "<Top directory of SPRING>",
-  "runName": "sample",
+  "runName": "sample_cpl_ILS-AOGCM",
   "landTypes": ["river", "noriv"],
   "meshes": {
     "CMF": {
