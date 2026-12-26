@@ -1,18 +1,18 @@
 {
   "dir_top": "<Top directory of SPRING>",
-  "runName": "sample",
+  "runName": "test_CMF_v422_glb15min",
   "landTypes": ["river", "noriv"],
   "meshes": {
     "CMF": {
       "type": "raster",
-      "dir": "dat/mesh/CaMa-Flood/cmf_v407/glb_06min/1min/CMF",
-      "nx_raster" : 21600, 
+      "dir": "dat/mesh/CaMa-Flood/cmf_v422/glb_15min/1min/CMF",
+      "nx_raster" : 21600,
       "ny_raster" : 10800,
-      "nx_grid": 3600, 
-      "ny_grid": 1800,
-      "west": -180, 
-      "east":  180, 
-      "south": -90, 
+      "nx_grid": 1440,
+      "ny_grid": 720,
+      "west": -180,
+      "east":  180,
+      "south": -90,
       "north":  90,
       "is_south_to_north": false,
       "fin_nextxy": {
@@ -36,7 +36,7 @@
         "ocean"        : -9999
       },
       "idx_miss": -9999,
-      "idx_condition": "raster_in_grid"
+      "idx_condition": "match"
     }
   },
   "inputData": {
@@ -46,7 +46,7 @@
       "nx": 2400,
       "ny": 2400,
       "is_south_to_north": false,
-      "dir": "dat/mesh/MATSIRO/ILS_bnd/GLCNMO/tiles",
+      "dir": "dat/ILS/GLCNMO",
       "f_list_tiles": "all_tiles.txt",
       "val_miss": null
     },
@@ -56,7 +56,7 @@
       "nx": 1200,
       "ny": 1200,
       "is_south_to_north": false,
-      "dir": "dat/mesh/MATSIRO/ILS_bnd/GTOPO30/tiles/dem",
+      "dir": "dat/ILS/GTOPO30/dem",
       "f_list_tiles": "all_tiles.txt",
       "val_miss": -9999.0
     },
@@ -66,7 +66,7 @@
       "nx": 1200,
       "ny": 1200,
       "is_south_to_north": false,
-      "dir": "dat/mesh/MATSIRO/ILS_bnd/HWSD/tiles/clay",
+      "dir": "dat/ILS/HWSD/clay",
       "f_list_tiles": "all_tiles.txt",
       "val_miss": -999.0
     },
@@ -80,7 +80,7 @@
       "south": -90,
       "north":  90,
       "is_south_to_north": false,
-      "dir": "dat/mesh/MATSIRO/ILS_bnd/ISLSCP1",
+      "dir": "dat/ILS/ISLSCP1",
       "val_miss": null
     },
     "JRA55": {
@@ -89,7 +89,7 @@
       "nx": 20,
       "ny": 20,
       "is_south_to_north": false,
-      "dir": "dat/mesh/MATSIRO/ILS_bnd/JRA55/tiles",
+      "dir": "dat/ILS/JRA55",
       "f_list_tiles": "all_tiles.txt",
       "val_miss": null
     },
@@ -98,7 +98,7 @@
       "type": "polygon",
       "nij": 1440000,
       "np": 4,
-      "dir": "dat/mesh/MATSIRO/ILS_bnd/MODIS/latlon",
+      "dir": "dat/ILS/MODIS_latlon",
       "f_list_tiles": "tiles.txt",
       "f_lon_vertex": {
         "path"  : "lon_{tilename}.bin",
