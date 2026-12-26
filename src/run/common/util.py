@@ -84,7 +84,8 @@ def make_new_f_cnf(cnf):
 
 def exec_program(prog, f_conf, f_log, f_err):
     pc = subprocess.run(
-        [prog, f_conf],
+        #[prog, f_conf],
+        ['srun', prog, f_conf],
         stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         encoding='utf-8'
     )
@@ -97,8 +98,7 @@ def exec_program(prog, f_conf, f_log, f_err):
     print(f'stderr: {f_err}')
 
     if pc.returncode != 0:
-        raise Exception(f'Program `{prog}` failed. See log file: {f_log}')
-        #print(f'*** Program `{prog}` failed.')
+        raise Exception(f'Program `{prog}` failed.')
 
 
 def make_slink(org, dst):
@@ -155,19 +155,25 @@ def key_val_exist(dct, key):
         return True
 
 
-def get_val(dct: dict, key: str, key_default: str, allow_empty: bool = True):
+def get_val(
+    dct: dict, 
+    key: str, 
+    key_default: str = None, 
+    allow_empty: bool = True
+):
     if key == '':
         val = None
-    else:
-        if key is None:
-            if key_val_exist(dct, key_default):
-                val = dct[key_default]
-            else:
-                val = None
+    elif key is None:
+        if key_default is None:
+            val = None
+        elif key_val_exist(dct, key_default):
+            val = dct[key_default]
         else:
-            if not key_val_exist(dct, key):
-                raise Exception(f'Key "{key}" is not used.')
-            val = dct[key]
+            val = None
+    else:
+        if not key_val_exist(dct, key):
+            raise Exception(f'Key "{key}" is not used.')
+        val = dct[key]
 
     if not allow_empty and val is None:
         raise Exception(f'Key "{key}" is not used although `allow_empty` is False.')

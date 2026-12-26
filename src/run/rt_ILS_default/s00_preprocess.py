@@ -57,13 +57,15 @@ def preprocess(cnf):
     elif is_idxmap_used:
         cnf[k.m][meshName]['inputType'] = 'idxmap'
 
+    # Copy values of base CMF mesh to other CMF meshes
     for layer, landType in enumerate(cnf[k.lt]):
         meshName = f'CMF_{landType}'
         util.add_mesh(cnf[k.m], meshName)
         c = cnf[k.m][meshName]
         for key in ['type', 'nx_raster', 'ny_raster', 'nx_grid', 'ny_grid',
                     'west', 'east', 'south', 'north', 'is_south_to_north',
-                    'idx_miss', 'idx_condition', 'dir', '_dir']:
+                    'idx_miss', 'idx_condition', 'dir', '_dir',
+        ]:
             util.copy_dict_elem(c, CMF, key)
         util.copy_dict_elem(c, CMF, 'fin_rstidx', f'fin_rstidx_{landType}')
         util.copy_dict_elem(c, CMF, 'fin_grdidx', f'fin_grdidx_{landType}')
@@ -90,14 +92,16 @@ def preprocess(cnf):
             util.copy_dict_elem(c, CMF, key_out, key_in)
         c['idx_bgn'] = (c['nx']*c['ny'])*layer + 1
 
-
+    # Copy values of base CMF mesh to MATSIRO meshes
     for layer, landType in enumerate(cnf[k.lt]):
         meshName = f'MATSIRO_{landType}'
         util.add_mesh(cnf[k.m], meshName)
         c = cnf[k.m][meshName]
         for key in ['type', 'nx_raster', 'ny_raster', 'nx_grid', 'ny_grid',
                     'west', 'east', 'south', 'north', 'is_south_to_north',
-                    'idx_condition', 'dir', '_dir']:
+                    #'idx_condition', 'dir', '_dir']:
+                    'idx_condition',
+        ]:
             util.copy_dict_elem(c, CMF, key)
         util.set_dict_default(c, 'idx_miss', -9999)
 

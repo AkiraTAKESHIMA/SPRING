@@ -11,8 +11,18 @@ import s___const as lconst
 import s___util as lutil
 
 
-def make_rt(cnf, update_data,
-            rt, is_tmp):
+def make_rt(cnf, update_data, rt, is_tmp):
+
+    def get_keys_f_grid(use, meshName):
+        res = {}
+        if cnf[k.m][meshName]['type'] == 'raster':
+            res['key_fin_rstidx'] = 'fin_rstidx'
+        if use:
+            if 'fin_grdara' not in cnf[k.m][meshName]:
+                raise Exception(f'Key "fin_grdara" is not included in cnf[{k.m}][{meshName}].')
+            res['key_fin_grdidx'] = 'fin_grdidx'
+            res['key_fin_grdara'] = 'fin_grdara'
+        return res
 
     rtNameFmt = rt['name']
     srcMeshNameFmt, tgtMeshNameFmt = util.meshName_from_rtName(rtNameFmt)
@@ -28,8 +38,12 @@ def make_rt(cnf, update_data,
         print('config: '+f_conf)
         fp = open(f_conf, 'w')
         fp.write(conf.head(dir_tmp))
-        fp.write(conf.remap.block_mesh(cnf[k.m][srcMeshName], rt['use_src_grdara']))
-        fp.write(conf.remap.block_mesh(cnf[k.m][tgtMeshName], rt['use_tgt_grdara']))
+        fp.write(conf.remap.block_mesh(
+            cnf[k.m][srcMeshName], **get_keys_f_grid(rt['use_src_grdara'], srcMeshName),
+        ))
+        fp.write(conf.remap.block_mesh(
+            cnf[k.m][tgtMeshName], **get_keys_f_grid(rt['use_tgt_grdara'], tgtMeshName),
+        ))
         fp.write(conf.remap.block_remapping(cnf[k.rtc], dir_tmp))
         fp.write(conf.remap.block_options(cnf[k.opt]))
         fp.close()
@@ -42,19 +56,19 @@ def make_rt(cnf, update_data,
             if not is_tmp:
                 util.make_slink(f'{dir_tmp}', f'{const.dir_out}/rt_{rtName}')
 
-    rt['_dir'] = dir_tmp
+        rt['_dir'] = dir_tmp
 
 
 def make_rt_all(cnf, update_data):
     for rtName in cnf[k.irt].keys():
-        print(rtName)
-        #if rtName != 'MATSIRO_simple_{landType}_to_CMF_simple_{landType}': continue
+        print(f'Making remapping tables: {rtName}')
         rt = cnf[k.irt][rtName]
         make_rt(cnf, update_data, rt, True)
 
     for rtName in cnf[k.rt].keys():
         rt = cnf[k.rt][rtName]
         if 'sourceTables' in rt.keys(): continue
+        print(f'Making remapping tables: {rtName}')
         make_rt(cnf, update_data, rt, False)
 
 

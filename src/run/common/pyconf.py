@@ -152,8 +152,6 @@ def join_topdir(cnf, dir_top):
             if key == 'dir':
                 cnf[key] = os.path.join(dir_top, cnf[key])
             elif key == '_dir':
-                #if 'dir' in cnf.keys():
-                #    raise Exception('"_dir" and "dir" cannot be given for one data.')
                 cnf['dir'] = os.path.abspath(cnf['_dir'])
     return cnf
 

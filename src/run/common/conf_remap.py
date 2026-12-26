@@ -17,31 +17,37 @@ path_report: "{dir_out}/{fname_report}.txt"\n'
 
 def block_mesh(
     gs: dict, 
-    fin_grdidx: str = None,
-    fin_rstidx: str = None,
-    fin_grdara: str = None
+    key_fin_grdidx: str = None,
+    key_fin_grdara: str = None,
+    key_fin_rstidx: str = None,
 ) -> str:
 
     if gs['type'] == 'latlon':
-
+        if key_fin_rstidx is not None:
+            raise Exception('Input "key_fin_rstidx" is invalid for latlon mesh.')
         return block_mesh_latlon(
-                gs, fin_grdidx, fin_grdara)
+            gs, key_fin_grdidx, key_fin_grdara,
+        )
 
     elif gs['type'] == 'raster':
-
+        if key_fin_rstidx is None:
+            raise Exception('"key_fin_rstidx" is required for raster mesh.')
         return block_mesh_raster(
-                gs, fin_rstidx, fin_grdidx, fin_grdara)
+            gs, key_fin_rstidx, key_fin_grdidx, key_fin_grdara,
+        )
 
     elif gs['type'] == 'polygon':
-
+        if key_fin_rstidx is not None:
+            raise Exception('Input "key_fin_rstidx" is invalid for latlon mesh.')
         return block_mesh_polygon(
-                gs, fin_grdidx, fin_grdara)
+            gs, key_fin_grdidx, key_fin_grdara,
+        )
 
 
 def block_mesh_latlon(
     gs: dict, 
-    fin_grdidx: str,
-    fin_grdara: str,
+    key_fin_grdidx: str,
+    key_fin_grdara: str,
 ) -> str:
 
     s = f'\
@@ -78,15 +84,15 @@ def block_mesh_latlon(
     s += f'\
   is_south_to_north: {gs["is_south_to_north"]}\n'
 
-    val = util.get_val(gs, fin_grdidx, 'fin_grdidx')
-    if val is not None:
+    if key_fin_grdidx is not None:
+        fin_grdidx = util.get_val(gs, key_fin_grdidx, allow_empty=False)
         s += f'\
-  fin_grdidx: {util.str_file_bin(val)}\n'
+  fin_grdidx: {util.str_file_bin(fin_grdidx)}\n'
 
-    val = util.get_val(gs, fin_grdara, 'fin_grdara')
-    if val is not None:
+    if key_fin_grdara is not None:
+        fin_grdara = util.get_val(gs, key_fin_grdara, allow_empty=False)
         s += f'\
-  fin_grdara: {util.str_file_bin(val)}\n'
+  fin_grdara: {util.str_file_bin(fin_grdara)}\n'
 
     if util.key_val_exist(gs, 'idx_bgn'):
         s += f'\
@@ -105,8 +111,9 @@ def block_mesh_latlon(
 
 def block_mesh_raster(
     gs: dict, 
-    fin_rstidx: str,
-    fin_grdidx: str, fin_grdara: str,
+    key_fin_rstidx: str,
+    key_fin_grdidx: str,
+    key_fin_grdara: str,
 ) -> str:
     s = f'\
 \n\
@@ -133,17 +140,17 @@ def block_mesh_raster(
         s += f'\
   dir: "{gs["dir"]}"\n'
 
-    val = util.get_val(gs, fin_rstidx, 'fin_rstidx', allow_empty=False)
+    val = util.get_val(gs, key_fin_rstidx, allow_empty=False)
     s += f'\
   fin_rstidx: {util.str_file_bin(val)}\n'
 
-    val = util.get_val(gs, fin_grdidx, 'fin_grdidx')
-    if val is not None:
+    if key_fin_grdidx is not None:
+        val = util.get_val(gs, key_fin_grdidx, allow_empty=False)
         s += f'\
   fin_grdidx: {util.str_file_bin(val)}\n'
 
-    val = util.get_val(gs, fin_grdara, 'fin_grdara')
-    if val is not None:
+    if key_fin_grdara is not None:
+        val = util.get_val(gs, key_fin_grdara, allow_empty=False)
         s += f'\
   fin_grdara: {util.str_file_bin(val)}\n'
 
@@ -166,8 +173,8 @@ def block_mesh_raster(
 
 def block_mesh_polygon(
     gs: dict, 
-    fin_grdidx: str,
-    fin_grdara: str,
+    key_fin_grdidx: str,
+    key_fin_grdara: str,
 ) -> str:
     s = f'\
 \n\
@@ -197,15 +204,15 @@ def block_mesh_polygon(
         s += f'\
   f_arctyp: {util.str_file_bin(gs["f_arctyp"])}\n'
 
-    val = util.get_val(gs, fin_grdidx, 'fin_grdidx')
-    if val is not None:
+    if key_fin_grdidx is not None:
+        fin_grdidx = util.get_val(gs, key_fin_grdidx, allow_empty=False)
         s += f'\
-  fin_grdidx: {util.str_file_bin(val)}\n'
+  fin_grdidx: {util.str_file_bin(fin_grdidx)}\n'
 
-    val = util.get_val(gs, fin_grdara, 'fin_grdara')
-    if val is not None:
+    if key_fin_grdara is not None:
+        fin_grdara = util.get_val(gs, key_fin_grdara, allow_empty=False)
         s += f'\
-  fin_grdara: {util.str_file_bin(val)}\n'
+  fin_grdara: {util.str_file_bin(fin_grdara)}\n'
 
     if util.key_val_exist(gs, 'coord_unit'):
         s += f'\

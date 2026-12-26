@@ -96,7 +96,8 @@ def make_cmf_mat(cnf, update_data):
         for dname in [
                 'rstidx'     , 'grdidx'     , 
                 'rstbndidx'  , 'grdbndidx'  ,
-                'rstmkbndidx', 'grdmkbndidx']:
+                'rstmkbndidx', 'grdmkbndidx'
+        ]:
             key = f'fin_{dname}'
             util.copy_dict_elem(MAT, MAT, f'fin_{dname}', f'fout_{dname}')
             MAT[key]['path'] = os.path.join(os.getcwd(), dir_tmp_mat, MAT[key]['path'])
